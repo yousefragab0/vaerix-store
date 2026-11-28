@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VÆRIX | السلة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0c0d'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='bold' text-anchor='middle' fill='%23c9a46a' font-family='Arial'%3EV%3C/text%3E%3C/svg%3E">
+<meta name="description" content="VÆRIX - ستريت وير: هوديز وبناطيل بخامات تدوم.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <a href="index.html" class="logo">VÆRIX</a>
+  <div class="nav-links">
+    <a href="index.html">المتجر</a>
+    <a href="cart.html" class="cart-link">🛒 السلة<span class="badge" id="badge">0</span></a>
+  </div>
+</div>
+
+<div class="cart-page">
+  <h1>سلة المشتريات</h1>
+  <div id="items"></div>
+  <div id="summary"></div>
+</div>
+
+<footer id="footer"></footer>
+
+<script src="products.js"></script>
+<script src="cart.js"></script>
+<script>
+  const itemsBox = document.getElementById("items");
+  const summaryBox = document.getElementById("summary");
+
+  function render() {
+    const cart = getCart();
+
+    if (cart.length === 0) {
+      itemsBox.innerHTML = '<div class="empty">السلة فاضية 🛒<br><br><a href="index.html" style="color:#c9a46a">ابدأ التسوق</a></div>';
+      summaryBox.innerHTML = "";
+      updateBadge();
+      return;
+    }
+
+    let html = "";
+    let total = 0;
+
+    cart.forEach(function (item, index) {
+      const p = products.find(function (x) { return x.id === item.id; });
+      if (!p) return;                       // لو المنتج اتمسح من products.js
+      const line = p.price * item.qty;
+      total += line;
+
+      html += '<div class="cart-item">' +
+        '<img src="' + p.img + '" alt="" onerror="this.outerHTML=\'<div class=ph></div>\'">' +
+        '<div>' +
+          '<h3>' + p.name + '</h3>' +
+          '<div class="meta">المقاس: ' + item.size + ' &nbsp;|&nbsp; ' + p.price + ' ج.م للقطعة</div>' +
+          '<div class="qty">' +
+            '<button onclick="changeQty(' + index + ', 1)">+</button>' +
+            '<span>' + item.qty + '</span>' +
+            '<button onclick="changeQty(' + index + ', -1)">−</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cart-side">' +
+          '<div class="line">' + line + ' ج.م</div>' +
+          '<button class="remove" onclick="removeItem(' + index + ')">حذف</button>' +
+        '</div>' +
+      '</div>';
+    });
+
+    itemsBox.innerHTML = html;
+    // نحفظ اللي كتبه في الفورم عشان ميتمسحش لما نعدّل الكمية
+    const keep = {
+      name: (document.getElementById("c-name") || {}).value || "",
+      phone: (document.getElementById("c-phone") || {}).value || "",
+      address: (document.getElementById("c-address") || {}).value || ""
+    };
+
+    summaryBox.innerHTML =
+      '<div class="summary"><span>الإجمالي</span><span class="total">' + total + ' ج.م</span></div>' +
+      '<div class="order-form">' +
+        '<h2>بيانات التوصيل</h2>' +
+        '<div class="field"><label>الاسم</label><input id="c-name" type="text" placeholder="اسمك بالكامل"></div>' +
+        '<div class="field"><label>رقم الموبايل</label><input id="c-phone" type="tel" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:right"></div>' +
+        '<div class="field"><label>العنوان</label><textarea id="c-address" placeholder="المحافظة، المنطقة، الشارع، رقم العمارة"></textarea></div>' +
+        '<button class="buy checkout wa-btn" onclick="checkout()">اطلب عن طريق واتساب</button>' +
+        '<div class="form-err" id="form-err"></div>' +
+        '<div class="note">هيتفتح واتساب برسالة جاهزة، دوس إرسال وهنتواصل معاك لتأكيد الطلب.</div>' +
+      '</div>' +
+      '<button class="clear" onclick="clearCart()">تفريغ السلة</button>';
+    document.getElementById("c-name").value = keep.name;
+    document.getElementById("c-phone").value = keep.phone;
+    document.getElementById("c-address").value = keep.address;
+    updateBadge();
+  }
+
+  function changeQty(index, change) {
+    const cart = getCart();
+    cart[index].qty += change;
+    if (cart[index].qty < 1) cart[index].qty = 1;
+    saveCart(cart);
+    render();
+  }
+
+  function removeItem(index) {
+    const cart = getCart();
+    cart.splice(index, 1);
+    saveCart(cart);
+    render();
+  }
+
+  function clearCart() {
+    if (confirm("متأكد إنك عايز تفرّغ السلة؟")) {
+      saveCart([]);
+      render();
+    }
+  }
+
+  // الطلب على واتساب: نجمع بيانات السلة والزبون في رسالة ونفتح واتساب
+  function checkout() {
+    const name = document.getElementById("c-name").value.trim();
+    const phone = document.getElementById("c-phone").value.replace(/\s|-/g, "");
+    const address = document.getElementById("c-address").value.trim();
+    const err = document.getElementById("form-err");
+
+    // التحقق من البيانات
+    if (name === "") { err.innerText = "اكتب اسمك"; return; }
+    if (!/^01[0125][0-9]{8}$/.test(phone)) { err.innerText = "رقم الموبايل لازم يبقى 11 رقم ويبدأ بـ 01"; return; }
+    if (address.length < 8) { err.innerText = "اكتب العنوان بالتفصيل"; return; }
+    err.innerText = "";
+
+    // بناء الرسالة (كل معلومة في سطر لوحدها عشان الترتيب مايبوظش)
+    // العلامة *نجمة* حوالين الكلام بتخليه Bold في واتساب
+    const cart = getCart();
+    const line = "------------------------";
+    let total = 0;
+    let text = "*طلب جديد - متجر VAERIX*\n" + line + "\n\n";
+
+    cart.forEach(function (item, i) {
+      const p = products.find(function (x) { return x.id === item.id; });
+      if (!p) return;
+      const sum = p.price * item.qty;
+      total += sum;
+      text += "*المنتج " + (i + 1) + ":* " + p.name + "\n" +
+              "المقاس: " + item.size + "\n" +
+              "الكمية: " + item.qty + "\n" +
+              "السعر: " + sum + " ج.م\n\n";
+    });
+
+    text += line + "\n" +
+            "*الإجمالي: " + total + " ج.م*\n" +
+            line + "\n\n" +
+            "*بيانات العميل*\n" +
+            "الاسم: " + name + "\n" +
+            "الموبايل: " + phone + "\n" +
+            "العنوان: " + address;
+
+    // فتح واتساب
+    const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+    window.open(url, "_blank");
+  }
+
+  render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VÆRIX</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0c0d'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='bold' text-anchor='middle' fill='%23c9a46a' font-family='Arial'%3EV%3C/text%3E%3C/svg%3E">
+<meta name="description" content="VÆRIX - ستريت وير: هوديز وبناطيل بخامات تدوم.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <div class="logo">VÆRIX</div>
+  <div class="nav-links">
+    <a href="#shop" data-nav="hoodie">هوديز</a>
+    <a href="#shop" data-nav="pants">بناطيل</a>
+    <a href="cart.html" class="cart-link">🛒 السلة<span class="badge" id="badge">0</span></a>
+  </div>
+</div>
+
+<div class="hero">
+  <small>NEW COLLECTION</small>
+  <h1>ستريت وير بروح مختلفة</h1>
+  <p>قطع مصممة بعناية، وخامات تدوم.</p>
+  <a class="btn" href="#shop">تسوّق الآن</a>
+</div>
+
+<!-- المنتجات -->
+<div class="section-title" id="shop">المنتجات</div>
+
+<div class="toolbar">
+  <div class="filters">
+    <button class="filter-btn active" data-cat="all">الكل</button>
+    <button class="filter-btn" data-cat="hoodie">هوديز</button>
+    <button class="filter-btn" data-cat="pants">بناطيل</button>
+    <button class="filter-btn" data-cat="wish">♥ المفضلة</button>
+  </div>
+  <input class="search" id="search" type="text" placeholder="ابحث عن منتج...">
+</div>
+<div class="count" id="count"></div>
+
+<div class="grid" id="grid"></div>
+
+<footer id="footer"></footer>
+
+
+<script src="products.js"></script>
+<script src="cart.js"></script>
+<script>
+
+  // 2) الحالة الحالية: القسم المختار + كلمة البحث
+  let currentCat = "all";
+  let searchText = "";
+
+  const grid = document.getElementById("grid");
+  const count = document.getElementById("count");
+
+  // 3) ارسم الكروت
+  function render() {
+    const list = products.filter(function (p) {
+      const okCat = currentCat === "all" || (currentCat === "wish" ? isWished(p.id) : p.cat === currentCat);
+      const okSearch = p.name.toLowerCase().includes(searchText.toLowerCase());
+      return okCat && okSearch;
+    });
+
+    count.innerText = list.length + " منتج";
+
+    if (list.length === 0) {
+      grid.innerHTML = '<div class="empty">' + (currentCat === "wish" && searchText === "" ? 'لسه مضفتش حاجة للمفضلة، دوس على ♡ في أي منتج' : 'مفيش منتجات مطابقة للبحث') + '</div>';
+      return;
+    }
+
+    let html = "";
+    list.forEach(function (p) {
+      html += '<div class="card">' +
+        '<button class="heart' + (isWished(p.id) ? ' on' : '') + '" data-id="' + p.id + '" aria-label="المفضلة">' + (isWished(p.id) ? '♥' : '♡') + '</button>' +
+        '<a class="link" href="product.html?id=' + p.id + '">' +
+        '<div class="img"><span>صورة المنتج</span>' +
+        '<img src="' + p.img + '" alt="' + p.name + '" onerror="this.style.display=\'none\'"></div>' +
+        '<div class="info">' +
+        '<h3>' + p.name + '</h3>' +
+        '<div class="price">' + p.price + ' ج.م</div>' +
+        '</div></a>' +
+        '<div class="info" style="padding-top:0">' +
+        '<a class="add" href="product.html?id=' + p.id + '">اختر المقاس</a>' +
+        '</div></div>';
+    });
+    grid.innerHTML = html;
+
+    // أزرار القلب
+    grid.querySelectorAll(".heart").forEach(function (h) {
+      h.addEventListener("click", function () {
+        toggleWish(Number(h.dataset.id));
+        render();
+      });
+    });
+  }
+
+  // 4) اختيار القسم
+  function setCat(cat) {
+    currentCat = cat;
+    document.querySelectorAll(".filter-btn").forEach(function (b) {
+      b.classList.toggle("active", b.dataset.cat === cat);
+    });
+    render();
+  }
+
+  document.querySelectorAll(".filter-btn").forEach(function (b) {
+    b.addEventListener("click", function () { setCat(b.dataset.cat); });
+  });
+
+  // روابط الهيدر (هوديز / بناطيل)
+  document.querySelectorAll("[data-nav]").forEach(function (a) {
+    a.addEventListener("click", function () { setCat(a.dataset.nav); });
+  });
+
+  // 5) البحث وإنت بتكتب
+  document.getElementById("search").addEventListener("input", function (e) {
+    searchText = e.target.value;
+    render();
+  });
+
+  // أول ما الصفحة تفتح
+  render();
+</script>
+
+</body>
+</html>

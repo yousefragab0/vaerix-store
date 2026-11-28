@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VÆRIX | المنتج</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230c0c0d'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='bold' text-anchor='middle' fill='%23c9a46a' font-family='Arial'%3EV%3C/text%3E%3C/svg%3E">
+<meta name="description" content="VÆRIX - ستريت وير: هوديز وبناطيل بخامات تدوم.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <a href="index.html" class="logo">VÆRIX</a>
+  <div class="nav-links">
+    <a href="index.html">المتجر</a>
+    <a href="cart.html" class="cart-link">🛒 السلة<span class="badge" id="badge">0</span></a>
+  </div>
+</div>
+
+<div class="back"><a href="index.html">← رجوع للمتجر</a></div>
+
+<div class="product" id="product"></div>
+
+<footer id="footer"></footer>
+
+<script src="products.js"></script>
+<script src="cart.js"></script>
+<script>
+  // 1) هات رقم المنتج من الرابط (product.html?id=3)
+  const id = Number(new URLSearchParams(location.search).get("id"));
+  const p = products.find(function (x) { return x.id === id; });
+  const box = document.getElementById("product");
+
+  if (!p) {
+    box.innerHTML = '<div class="empty" style="grid-column:1/-1">المنتج مش موجود 😕 <br><br><a href="index.html" style="color:#c9a46a">رجوع للمتجر</a></div>';
+  } else {
+    document.title = p.name + " | VÆRIX";
+    const sizes = ["S", "M", "L", "XL"];
+    let chosenSize = "";
+    let qty = 1;
+
+    let sizesHtml = "";
+    sizes.forEach(function (s) {
+      sizesHtml += '<button class="size-btn" data-size="' + s + '">' + s + '</button>';
+    });
+
+    box.innerHTML =
+      '<div class="img"><span>صورة المنتج</span><img src="' + p.img + '" alt="' + p.name + '" onerror="this.style.display=\'none\'"></div>' +
+      '<div class="details">' +
+        '<div class="title-row"><h1>' + p.name + '</h1>' +
+        '<button class="heart-lg' + (isWished(p.id) ? ' on' : '') + '" id="heart" aria-label="المفضلة">' + (isWished(p.id) ? '♥' : '♡') + '</button></div>' +
+        '<div class="price">' + p.price + ' ج.م</div>' +
+        '<p class="desc">' + p.desc + '</p>' +
+        '<div class="label">المقاس</div>' +
+        '<div class="sizes">' + sizesHtml + '</div>' +
+        '<div class="label">الكمية</div>' +
+        '<div class="qty"><button id="plus">+</button><span id="qty">1</span><button id="minus">−</button></div>' +
+        '<button class="buy" id="buy">أضف للسلة</button>' +
+        '<div class="msg" id="msg"></div>' +
+      '</div>';
+
+    const msg = document.getElementById("msg");
+
+    // القلب (المفضلة)
+    const heart = document.getElementById("heart");
+    heart.addEventListener("click", function () {
+      const on = toggleWish(p.id);
+      heart.classList.toggle("on", on);
+      heart.innerText = on ? "♥" : "♡";
+    });
+
+    // 2) اختيار المقاس
+    document.querySelectorAll(".size-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        chosenSize = b.dataset.size;
+        document.querySelectorAll(".size-btn").forEach(function (x) {
+          x.classList.toggle("active", x === b);
+        });
+        msg.innerText = "";
+      });
+    });
+
+    // 3) الكمية
+    document.getElementById("plus").addEventListener("click", function () {
+      qty++;
+      document.getElementById("qty").innerText = qty;
+    });
+    document.getElementById("minus").addEventListener("click", function () {
+      if (qty > 1) { qty--; document.getElementById("qty").innerText = qty; }
+    });
+
+    // 4) زرار الإضافة للسلة
+    document.getElementById("buy").addEventListener("click", function () {
+      if (chosenSize === "") {
+        msg.className = "msg err";
+        msg.innerText = "اختار المقاس الأول";
+        return;
+      }
+      addToCart(p.id, chosenSize, qty);
+      msg.className = "msg ok";
+      msg.innerHTML = "تمت الإضافة للسلة ✅ &nbsp; <a href='cart.html' style='color:#c9a46a;text-decoration:underline'>اعرض السلة</a>";
+    });
+  }
+</script>
+
+</body>
+</html>

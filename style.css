@@ -1,0 +1,287 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0c0c0d;
+    color: #f2efe9;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* الهيدر */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 32px;
+    border-bottom: 1px solid #26262a;
+    position: sticky;
+    top: 0;
+    background: rgba(12,12,13,.92);
+    backdrop-filter: blur(6px);
+    z-index: 10;
+  }
+  .logo { font-size: 26px; font-weight: 800; letter-spacing: 6px; direction: ltr; }
+  .nav-links { display: flex; gap: 26px; font-size: 15px; color: #b9b5ac; }
+  .nav-links a:hover { color: #fff; }
+
+  /* البانر */
+  .hero {
+    text-align: center;
+    padding: 90px 20px 70px;
+    background: radial-gradient(circle at 50% 0%, #2a2a2f 0%, #0c0c0d 65%);
+  }
+  .hero small { letter-spacing: 4px; color: #c9a46a; font-size: 13px; direction: ltr; display: block; }
+  .hero h1 { font-size: 44px; margin: 14px 0; font-weight: 800; }
+  .hero p { color: #b9b5ac; font-size: 17px; }
+  .hero .btn {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 13px 34px;
+    border: 1px solid #c9a46a;
+    color: #c9a46a;
+    letter-spacing: 1px;
+    transition: .25s;
+  }
+  .hero .btn:hover { background: #c9a46a; color: #0c0c0d; }
+
+  /* عنوان القسم */
+  .section-title {
+    max-width: 1100px;
+    margin: 50px auto 22px;
+    padding: 0 24px;
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-title::after { content: ""; flex: 1; height: 1px; background: #26262a; }
+
+  /* شبكة المنتجات */
+  .grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: #151517;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0,0,0,.5);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .card:hover { transform: translateY(-8px); box-shadow: 0 20px 36px rgba(0,0,0,.7); }
+  .img {
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(160deg, #2c2c31, #17171a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #55555c;
+    font-size: 14px;
+    position: relative;
+  }
+  .img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .info { padding: 16px 18px 20px; }
+  .info h3 { font-size: 16px; direction: ltr; text-align: right; font-weight: 600; }
+  .info .price { color: #c9a46a; margin: 6px 0 14px; font-weight: 700; }
+  .add {
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    color: #f2efe9;
+    border: 1px solid #3a3a40;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .25s;
+  }
+  .add:hover { background: #f2efe9; color: #0c0c0d; }
+
+  footer {
+    text-align: center;
+    margin-top: 80px;
+    padding: 36px 20px;
+    border-top: 1px solid #26262a;
+    color: #77757a;
+    font-size: 14px;
+  }
+  footer .logo { font-size: 20px; color: #f2efe9; margin-bottom: 8px; }
+
+  @media (max-width: 560px) {
+    .navbar { padding: 14px 18px; }
+    .nav-links { gap: 14px; font-size: 14px; }
+    .logo { font-size: 20px; letter-spacing: 4px; }
+    .hero h1 { font-size: 32px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 0 14px; }
+    .info { padding: 12px 12px 14px; }
+    .info h3 { font-size: 14px; }
+  }
+
+  /* أزرار الفلترة والبحث */
+  .toolbar {
+    max-width: 1100px;
+    margin: 40px auto 10px;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; }
+  .filter-btn {
+    padding: 9px 22px;
+    background: transparent;
+    color: #b9b5ac;
+    border: 1px solid #3a3a40;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: .25s;
+  }
+  .filter-btn:hover { color: #fff; border-color: #77757a; }
+  .filter-btn.active { background: #c9a46a; color: #0c0c0d; border-color: #c9a46a; font-weight: 700; }
+  .search {
+    padding: 10px 18px;
+    width: 260px;
+    max-width: 100%;
+    background: #151517;
+    color: #f2efe9;
+    border: 1px solid #3a3a40;
+    border-radius: 30px;
+    font-size: 14px;
+    outline: none;
+    transition: .25s;
+  }
+  .search:focus { border-color: #c9a46a; }
+  .empty { text-align: center; color: #77757a; padding: 60px 20px; grid-column: 1 / -1; }
+  .count { max-width: 1100px; margin: 0 auto 16px; padding: 0 24px; color: #77757a; font-size: 13px; }
+  @media (max-width: 560px) { .toolbar { padding: 0 14px; } .search { width: 100%; } .count { padding: 0 14px; } }
+
+  /* ===== صفحة المنتج ===== */
+  .back { max-width: 1000px; margin: 28px auto 0; padding: 0 24px; color: #b9b5ac; font-size: 14px; }
+  .back a:hover { color: #fff; }
+  .product {
+    max-width: 1000px; margin: 20px auto 0; padding: 0 24px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;
+  }
+  .product .img { border-radius: 14px; overflow: hidden; box-shadow: 0 14px 32px rgba(0,0,0,.6); }
+  .details h1 { font-size: 26px; direction: ltr; text-align: right; font-weight: 700; }
+  .details .price { color: #c9a46a; font-size: 24px; font-weight: 700; margin: 12px 0 20px; }
+  .details .desc { color: #b9b5ac; line-height: 1.9; font-size: 15px; margin-bottom: 26px; }
+  .label { font-size: 14px; color: #b9b5ac; margin-bottom: 10px; }
+  .sizes { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+  .size-btn {
+    min-width: 54px; padding: 11px 14px; background: transparent; color: #f2efe9;
+    border: 1px solid #3a3a40; border-radius: 8px; font-size: 14px; cursor: pointer; transition: .25s;
+  }
+  .size-btn:hover { border-color: #77757a; }
+  .size-btn.active { background: #c9a46a; color: #0c0c0d; border-color: #c9a46a; font-weight: 700; }
+  .qty { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+  .qty button {
+    width: 40px; height: 40px; background: #151517; color: #f2efe9;
+    border: 1px solid #3a3a40; border-radius: 8px; font-size: 20px; cursor: pointer;
+  }
+  .qty button:hover { background: #26262a; }
+  .qty span { min-width: 24px; text-align: center; font-size: 18px; font-weight: 700; }
+  .buy {
+    width: 100%; padding: 15px; background: #f2efe9; color: #0c0c0d; border: none;
+    border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer; transition: .25s;
+  }
+  .buy:hover { background: #c9a46a; }
+  .msg { margin-top: 14px; font-size: 14px; min-height: 20px; }
+  .msg.err { color: #e5736b; }
+  .msg.ok { color: #7fc98a; }
+  .card a.link { display: block; color: inherit; }
+  .add { display: block; text-align: center; }
+  @media (max-width: 700px) {
+    .product { grid-template-columns: 1fr; gap: 22px; padding: 0 14px; }
+    .back { padding: 0 14px; }
+  }
+
+  /* ===== السلة ===== */
+  .cart-link { position: relative; }
+  .badge {
+    display: none; background: #c9a46a; color: #0c0c0d; border-radius: 20px;
+    font-size: 12px; font-weight: 700; padding: 1px 8px; margin-right: 6px;
+  }
+  .cart-page { max-width: 900px; margin: 40px auto 0; padding: 0 24px; }
+  .cart-page h1 { font-size: 24px; margin-bottom: 22px; }
+  .cart-item {
+    display: grid; grid-template-columns: 90px 1fr auto; gap: 18px; align-items: center;
+    background: #151517; border-radius: 14px; padding: 14px; margin-bottom: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.45);
+  }
+  .cart-item img, .cart-item .ph { width: 90px; height: 110px; object-fit: cover; border-radius: 10px; background: #26262a; }
+  .cart-item h3 { font-size: 15px; direction: ltr; text-align: right; }
+  .cart-item .meta { color: #77757a; font-size: 13px; margin: 4px 0 10px; }
+  .cart-item .line { color: #c9a46a; font-weight: 700; }
+  .cart-item .qty { margin: 0 0 8px; gap: 10px; }
+  .cart-item .qty button { width: 32px; height: 32px; font-size: 16px; }
+  .remove { background: none; border: none; color: #e5736b; font-size: 13px; cursor: pointer; }
+  .cart-side { text-align: left; }
+  .summary {
+    background: #151517; border-radius: 14px; padding: 20px; margin-top: 22px;
+    display: flex; justify-content: space-between; align-items: center; font-size: 18px; font-weight: 700;
+  }
+  .summary .total { color: #c9a46a; }
+  .checkout { margin-top: 16px; }
+  .clear { background: none; border: none; color: #77757a; font-size: 13px; cursor: pointer; margin-top: 14px; }
+  .clear:hover { color: #e5736b; }
+  @media (max-width: 560px) {
+    .cart-page { padding: 0 14px; }
+    .cart-item { grid-template-columns: 70px 1fr; }
+    .cart-item img, .cart-item .ph { width: 70px; height: 90px; }
+    .cart-side { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; text-align: right; }
+  }
+
+  /* ===== فورم الطلب ===== */
+  .order-form { background: #151517; border-radius: 14px; padding: 20px; margin-top: 18px; }
+  .order-form h2 { font-size: 17px; margin-bottom: 14px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13px; color: #b9b5ac; margin-bottom: 6px; }
+  .field input, .field textarea {
+    width: 100%; padding: 12px 14px; background: #0c0c0d; color: #f2efe9;
+    border: 1px solid #3a3a40; border-radius: 8px; font-size: 15px; font-family: inherit; outline: none;
+  }
+  .field input:focus, .field textarea:focus { border-color: #c9a46a; }
+  .field textarea { resize: vertical; min-height: 70px; }
+  .wa-btn { background: #25d366; color: #0c0c0d; }
+  .wa-btn:hover { background: #3be07b; }
+  .form-err { color: #e5736b; font-size: 14px; margin-top: 10px; min-height: 18px; }
+  .note { color: #77757a; font-size: 12px; margin-top: 10px; text-align: center; }
+
+  /* ===== لمسات أخيرة ===== */
+  .announce {
+    background: #c9a46a; color: #0c0c0d; text-align: center;
+    padding: 8px 14px; font-size: 13px; font-weight: 700; letter-spacing: .3px;
+  }
+  .card { position: relative; }
+  .heart {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    width: 36px; height: 36px; border-radius: 50%; border: none;
+    background: rgba(12,12,13,.65); color: #f2efe9; font-size: 20px; line-height: 1;
+    cursor: pointer; transition: .25s; backdrop-filter: blur(4px);
+  }
+  .heart:hover { transform: scale(1.12); }
+  .heart.on { color: #e5736b; }
+  .heart-lg {
+    background: none; border: 1px solid #3a3a40; color: #f2efe9; border-radius: 8px;
+    width: 44px; height: 44px; font-size: 22px; cursor: pointer; margin-top: 12px; transition: .25s;
+  }
+  .heart-lg:hover { border-color: #77757a; }
+  .heart-lg.on { color: #e5736b; border-color: #e5736b; }
+  .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .social { display: flex; justify-content: center; gap: 22px; margin: 6px 0 14px; }
+  .social a { color: #b9b5ac; transition: .25s; }
+  .social a:hover { color: #c9a46a; }
+
+  /* أيقونات الهيدر */
+  .nav-links { align-items: center; }
+  .nav-links a svg { display: block; }
+  .nav-links a.wa:hover { color: #25d366; }
+  .nav-links a.ig:hover { color: #e1306c; }
+  @media (max-width: 560px) { .nav-links { gap: 12px; } }
